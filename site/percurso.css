@@ -272,6 +272,99 @@ address { font-size: .84em; line-height:1.4; font-style:normal; margin-top:12px;
 }
 .service-summary .body { margin-top:9px; }
 .service-summary .contact { margin-top:12px; }
+.regulatory-content { display:grid; gap:clamp(30px,5vw,62px); padding-block:clamp(14px,2.6vw,34px) clamp(26px,4vw,52px); }
+.regulatory-columns { display:grid; grid-template-columns:minmax(0,1.13fr) minmax(0,1fr); align-items:start; gap:clamp(36px,5vw,84px); }
+.regulatory-content h3 { margin:0 0 16px; font-size:clamp(25px,2.55vw,39px); line-height:1.1; letter-spacing:-.035em; }
+.regulatory-services { margin-block-start:clamp(20px,3.2vw,46px); }
+.regulatory-content [hidden] { display:none; }
+.regulatory-content :is([role="tab"],[role="tabpanel"],a) { scroll-margin-block-start:calc(var(--mast-h) + var(--lens-h) + 12px); }
+.regulatory-content [role="tab"] { color:var(--ink); font-family:inherit; cursor:pointer; }
+.regulatory-content [role="tab"]:focus-visible { outline:2px solid #a95800; outline-offset:-2px; }
+.regulatory-route-tabs {
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  padding:12px 10px 9px;
+  background:#f7f0e2;
+  border:1px solid #c9b99d;
+  border-block-end:0;
+}
+.regulatory-route-tabs::before {
+  content:"";
+  position:absolute;
+  inset-inline:10%;
+  top:28px;
+  border-block-start:1px dashed #a97434;
+}
+.regulatory-route-tabs button {
+  position:relative;
+  display:grid;
+  justify-items:center;
+  align-content:start;
+  gap:5px;
+  min-height:54px;
+  padding:0 2px;
+  border:0;
+  background:transparent;
+  font-size:clamp(11px,1.02vw,15px);
+  font-weight:700;
+  line-height:1.15;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.regulatory-step-number {
+  display:grid;
+  place-items:center;
+  width:32px;
+  aspect-ratio:1;
+  border:1px solid #ab793d;
+  border-radius:50%;
+  background:#fffcf4;
+  color:#804607;
+  font-weight:750;
+  font-variant-numeric:tabular-nums;
+}
+.regulatory-route-tabs [aria-selected="true"] .regulatory-step-number { background:var(--orange); color:var(--navy); }
+.regulatory-route-tabs button:hover .regulatory-step-number { border-color:var(--navy); }
+.regulatory-page {
+  border:1px solid #c9b99d;
+  padding:clamp(17px,2vw,29px);
+  min-height:140px;
+  background-color:#fffbf2;
+  background-image:linear-gradient(#fffbf2de,#fffbf2de),var(--paper-grain);
+  background-size:auto,640px;
+}
+.regulatory-page article + article { margin-block-start:14px; }
+.regulatory-page article[role="tabpanel"] { margin-block-start:0; }
+.regulatory-page h4 { margin:0 0 6px; font-size:clamp(19px,1.65vw,25px); line-height:1.16; }
+.regulatory-page p { max-width:56ch; font-size:clamp(15px,1.17vw,18px); line-height:1.5; }
+.regulatory-folder-tabs { position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:end; gap:4px; margin-inline-end:10px; }
+.regulatory-folder-tabs button {
+  min-height:47px;
+  padding:8px 5px;
+  border:1px solid #c1ab87;
+  border-block-end:0;
+  border-radius:6px 10px 0 0;
+  background:#efe3cb;
+  font-size:clamp(11px,1.05vw,16px);
+  font-weight:750;
+  line-height:1.2;
+  overflow-wrap:anywhere;
+}
+.regulatory-folder-tabs button[aria-selected="true"] { background:var(--orange); color:var(--navy); }
+.regulatory-folder-tabs button:hover { border-color:#8b4907; }
+.regulatory-services .regulatory-page { box-shadow:2px 4px #e7d9ba,4px 7px #f2e8d1; }
+@media(max-width:800px) {
+  .regulatory-columns { grid-template-columns:minmax(0,1fr); gap:26px; }
+  .regulatory-content h3 { margin-bottom:12px; }
+  .regulatory-services { margin-block-start:0; }
+  .regulatory-page { padding-inline-end:48px; }
+}
+@media(max-width:380px) {
+  .regulatory-route-tabs { padding-inline:2px; }
+  .regulatory-folder-tabs { margin-inline-end:5px; gap:2px; }
+}
+
 @media(max-width:800px) {
   .service-benefit { max-width:28ch; font-size:clamp(20px,4.5vw,24px); }
 }

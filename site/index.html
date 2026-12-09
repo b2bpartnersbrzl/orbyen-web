@@ -7,10 +7,10 @@
 <title data-i18n="pageTitle">Orbyen | Hub Regulatório &amp; Soluções Empresariais</title>
 <link rel="preload" as="font" type="font/ttf" crossorigin href="./archivo-black.ttf">
 <link rel="preload" as="image" href="./cidade-testeira-limpa.webp">
-<link rel="stylesheet" href="./percurso.css?v=texto-fora-das-dobras">
+<link rel="stylesheet" href="./percurso.css?v=assessoria-papel">
 <link rel="stylesheet" href="./contato.css">
-<script src="./idiomas.js?v=whatsapp-flutuante" defer></script>
-<script src="./percurso.js?v=texto-fora-das-dobras" defer></script>
+<script src="./idiomas.js?v=assessoria-papel" defer></script>
+<script src="./percurso.js?v=assessoria-papel" defer></script>
 <script src="./contato.js" defer></script>
 <script src="./medicao.js" defer></script>
 <link rel="icon" href="./assets/arco.svg" type="image/svg+xml">
@@ -146,16 +146,102 @@
     </nav>
   </div>
 </section>
-<section class="chapter" tabindex="-1" id="assessoria">
+<section class="chapter" tabindex="-1" id="assessoria" aria-labelledby="assessoria-titulo">
   <div class="wrap spread service-spread">
     <div>
       <p class="label" data-i18n="regulatory">Assessoria regulatória</p>
-      <h2 data-i18n="regulatoryTitle">O que sua empresa vai transportar ou distribuir?</h2>
+      <h2 id="assessoria-titulo" data-i18n="regulatoryTitle">Regularize sua operação.</h2>
     </div>
     <div class="service-summary">
-      <p class="service-benefit" data-i18n="regulatoryBenefit">A Orbyen assume a legalização.</p>
-      <p class="body" data-i18n="regulatoryBody">Conduzimos o processo junto à ANVISA conforme as exigências para o transporte ou a distribuição de medicamentos e produtos para saúde.</p>
-      <a class="contact" data-cta="assessoria-regulatoria" href="https://wa.me/5581992944641?text=Ol%C3%A1%2C%20Thiago%21%20Vi%20no%20site%20da%20Orbyen%20o%20servi%C3%A7o%20de%20assessoria%20regulat%C3%B3ria.%20Gostaria%20de%20conversar%20sobre%20a%20legaliza%C3%A7%C3%A3o%20da%20minha%20opera%C3%A7%C3%A3o%20de%20transporte%20ou%20distribui%C3%A7%C3%A3o%20junto%20%C3%A0%20ANVISA." target="_blank" rel="noopener noreferrer" data-i18n-wa="regulatoryMessage" data-i18n="regulatoryButton">Consultar licenciamento no WhatsApp</a>
+      <p class="service-benefit" data-i18n="regulatoryBenefit">A Orbyen cuida do processo.</p>
+      <p class="body" data-i18n="regulatoryBody">Ajudamos sua empresa a obter ou renovar licenças sanitárias e autorizações. Organizamos os documentos e acompanhamos o pedido junto à ANVISA ou à vigilância sanitária responsável pelo seu caso.</p>
+      <a class="contact" data-cta="assessoria-regulatoria" href="https://wa.me/5581992944641?text=Ol%C3%A1%2C%20Thiago%21%20Vi%20a%20assessoria%20regulat%C3%B3ria%20no%20site%20da%20Orbyen%20e%20gostaria%20de%20conversar%20sobre%20a%20regulariza%C3%A7%C3%A3o%20sanit%C3%A1ria%20da%20minha%20empresa." target="_blank" rel="noopener noreferrer" data-i18n-wa="regulatoryMessage" data-i18n="regulatoryButton">Falar sobre minha operação no WhatsApp</a>
+    </div>
+  </div>
+  <div class="wrap regulatory-content">
+    <div class="regulatory-columns">
+      <div class="regulatory-process" data-regulatory-tabs>
+        <h3 id="assessoria-etapas" data-i18n="regulatoryProcess">Como funciona</h3>
+        <div class="regulatory-route-tabs" role="tablist" aria-labelledby="assessoria-etapas" hidden>
+          <button type="button" role="tab" id="assessoria-etapa-1-aba" aria-controls="assessoria-etapa-1">
+            <span class="regulatory-step-number" aria-hidden="true">01</span>
+            <span data-i18n="regulatoryStepFirstTab">Entender</span>
+          </button>
+          <button type="button" role="tab" id="assessoria-etapa-2-aba" aria-controls="assessoria-etapa-2">
+            <span class="regulatory-step-number" aria-hidden="true">02</span>
+            <span data-i18n="regulatoryStepPlanTab">Planejar</span>
+          </button>
+          <button type="button" role="tab" id="assessoria-etapa-3-aba" aria-controls="assessoria-etapa-3">
+            <span class="regulatory-step-number" aria-hidden="true">03</span>
+            <span data-i18n="regulatoryStepPrepareTab">Preparar</span>
+          </button>
+          <button type="button" role="tab" id="assessoria-etapa-4-aba" aria-controls="assessoria-etapa-4">
+            <span class="regulatory-step-number" aria-hidden="true">04</span>
+            <span data-i18n="regulatoryStepFileTab">Conduzir</span>
+          </button>
+          <button type="button" role="tab" id="assessoria-etapa-5-aba" aria-controls="assessoria-etapa-5">
+            <span class="regulatory-step-number" aria-hidden="true">05</span>
+            <span data-i18n="regulatoryStepFollowTab">Depois</span>
+          </button>
+        </div>
+        <div class="regulatory-page">
+          <article id="assessoria-etapa-1">
+            <h4 data-i18n="regulatoryStepFirst">Entender seu caso</h4>
+            <p data-i18n="regulatoryStepFirstBody">Conversamos sobre a atividade da empresa, o que você quer fazer e o que já tem encaminhado.</p>
+          </article>
+          <article id="assessoria-etapa-2">
+            <h4 data-i18n="regulatoryStepPlan">Definir por onde começar</h4>
+            <p data-i18n="regulatoryStepPlanBody">Identificamos quais licenças e autorizações se aplicam ao seu caso e o que precisa ser feito primeiro.</p>
+          </article>
+          <article id="assessoria-etapa-3">
+            <h4 data-i18n="regulatoryStepPrepare">Preparar os documentos</h4>
+            <p data-i18n="regulatoryStepPrepareBody">Organizamos o que precisa ser apresentado e mostramos o que ainda falta.</p>
+          </article>
+          <article id="assessoria-etapa-4">
+            <h4 data-i18n="regulatoryStepFile">Conduzir o pedido</h4>
+            <p data-i18n="regulatoryStepFileBody">Damos entrada, acompanhamos a análise e preparamos a resposta se o órgão pedir mais informações.</p>
+          </article>
+          <article id="assessoria-etapa-5">
+            <h4 data-i18n="regulatoryStepFollow">Acompanhar depois da licença</h4>
+            <p data-i18n="regulatoryStepFollowBody">Ajudamos a manter os documentos em dia e a preparar as renovações.</p>
+          </article>
+        </div>
+      </div>
+      <div class="regulatory-services" data-regulatory-tabs>
+        <h3 id="assessoria-servicos" data-i18n="regulatoryServices">Em que podemos ajudar</h3>
+        <div class="regulatory-folder-tabs" role="tablist" aria-labelledby="assessoria-servicos" hidden>
+          <button type="button" role="tab" id="assessoria-servico-1-aba" aria-controls="assessoria-servico-1">
+            <span data-i18n="regulatoryServiceLicensesTab">Licenças</span>
+          </button>
+          <button type="button" role="tab" id="assessoria-servico-2-aba" aria-controls="assessoria-servico-2">
+            <span data-i18n="regulatoryServiceQualityTab">Boas práticas</span>
+          </button>
+          <button type="button" role="tab" id="assessoria-servico-3-aba" aria-controls="assessoria-servico-3">
+            <span data-i18n="regulatoryServiceAuditTab">Auditorias</span>
+          </button>
+          <button type="button" role="tab" id="assessoria-servico-4-aba" aria-controls="assessoria-servico-4">
+            <span data-i18n="regulatoryServiceRenewTab">Renovações</span>
+          </button>
+        </div>
+        <div class="regulatory-page">
+          <article id="assessoria-servico-1">
+            <h4 data-i18n="regulatoryServiceLicenses">Licenças e autorizações</h4>
+            <p data-i18n="regulatoryServiceLicensesBody">Para quem vai abrir, ampliar ou mudar uma atividade. Cuidamos de pedidos de licença sanitária e de Autorização de Funcionamento (AFE), conforme o caso.</p>
+          </article>
+          <article id="assessoria-servico-2">
+            <h4 data-i18n="regulatoryServiceQuality">Qualidade e boas práticas</h4>
+            <p data-i18n="regulatoryServiceQualityBody">Organizamos procedimentos, rotinas e registros, como o Manual de Boas Práticas e os procedimentos de limpeza.</p>
+          </article>
+          <article id="assessoria-servico-3">
+            <h4 data-i18n="regulatoryServiceAudit">Auditorias e preparação para inspeções</h4>
+            <p data-i18n="regulatoryServiceAuditBody">Revisamos documentos e rotinas, identificamos riscos e ajudamos sua equipe a corrigir pendências antes de uma inspeção.</p>
+          </article>
+          <article id="assessoria-servico-4">
+            <h4 data-i18n="regulatoryServiceRenew">Exigências, atualizações e renovações</h4>
+            <p data-i18n="regulatoryServiceRenewBody">Se pediram mais documentos, houve mudanças na atividade ou a licença está perto de vencer, organizamos o que precisa ser enviado e acompanhamos o pedido.</p>
+          </article>
+        </div>
+      </div>
     </div>
     <nav class="service-nav" aria-label="Navegação entre serviços" data-i18n-aria="serviceNavigation">
       <a href="#endereco" rel="prev">

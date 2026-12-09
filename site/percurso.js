@@ -8,6 +8,8 @@
   const mobileOpening = sky.querySelector('.mobile-opening');
   const chapters = [...document.querySelectorAll('.chapter')];
   const spreads = chapters.map(chapter => chapter.querySelector('.spread'));
+  const regulatoryContent = document.querySelector('#assessoria .regulatory-content');
+  const regulatoryStop = chapters.indexOf(regulatoryContent.closest('.chapter')) + 1;
   const links = [...world.querySelectorAll('.facade-link')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const image = world.querySelector('img');
@@ -50,19 +52,19 @@
   }
 
   function poseAt(scroll) {
-    const last = track.length - 1;
-    if (scroll <= track[0].at) return track[0].pose;
-    if (scroll >= track[last].at) return track[last].pose;
+    const last = cameraTrack.length - 1;
+    if (scroll <= cameraTrack[0].at) return cameraTrack[0].pose;
+    if (scroll >= cameraTrack[last].at) return cameraTrack[last].pose;
 
-    const end = track.findIndex(stop => stop.at > scroll);
-    const left = track[end - 1], right = track[end];
+    const end = cameraTrack.findIndex(stop => stop.at > scroll);
+    const left = cameraTrack[end - 1], right = cameraTrack[end];
     const distance = right.at - left.at;
     const t = (scroll - left.at) / distance;
     const easing = t * t * (3 - 2 * t);
     return left.pose.map((start, key) => {
       const finish = right.pose[key];
       const slope = (finish - start) / distance;
-      const prev = track[end - 2], next = track[end + 1];
+      const prev = cameraTrack[end - 2], next = cameraTrack[end + 1];
       const inSlope = prev ? tangent((start - prev.pose[key]) / (left.at - prev.at), slope) : 0;
       const outSlope = next ? tangent(slope, (next.pose[key] - finish) / (next.at - right.at)) : 0;
       return start + (finish - start) * easing +
@@ -70,7 +72,7 @@
     });
   }
 
-  let track, viewport, lensHeight, pinned, lensTop;
+  let track, cameraTrack, viewport, lensHeight, pinned, lensTop;
   let frame = 0, lastTime = 0, position, filtered, active = -1;
   let trip, renderedPose, handoff, dedicatedOpening;
   let previewIndex = 0, pan = 0, panGoal = 0, gesture, ignoreClickUntil = 0;
@@ -144,8 +146,17 @@
       world.style.setProperty('--paper-sky-size', artHeight + 'px');
     }
     track = [
-      {at:Math.max(0, lensTop), pose:opening},
-      ...chapterStarts.map((at, i) => ({at,pose:views[i]}))
+      {at:Math.max(0, lensTop), pose:opening, chapter:0},
+      ...chapterStarts.map((at, i) => ({at, pose:views[i], chapter:i + 1}))
+    ];
+    // Keep the assessment facade in view while the expanded content is read.
+    const regulatory = track[regulatoryStop];
+    const next = track[regulatoryStop + 1];
+    const travel = Math.min(innerHeight * .24, (next.at - regulatory.at) / 2);
+    cameraTrack = [
+      ...track.slice(0, regulatoryStop + 1),
+      {...regulatory, at:next.at - travel},
+      ...track.slice(regulatoryStop + 1)
     ];
     if (!trip) previewFacade(previewIndex);
     if (position === undefined || !mobile.matches) position = filtered = scroll;
@@ -183,12 +194,12 @@
       if (!settling) position = filtered = scroll;
     }
     const hidden = clamp(scroll - lensTop, 0, pinned);
-    let current = track.findIndex((stop, i) => i > 0 && position < (track[i - 1].at + stop.at) / 2) - 1;
-    if (current < 0) current = track.length - 1;
+    const nextStop = cameraTrack.findIndex((stop, i) => i > 0 && position < (cameraTrack[i - 1].at + stop.at) / 2);
+    const current = cameraTrack[nextStop < 0 ? cameraTrack.length - 1 : nextStop - 1];
     const openingDistance = Math.max(1, track[1].at - track[0].at);
     const departure = clamp((position - track[0].at) / openingDistance, 0, 1);
     const panWeight = 1 - departure * departure * (3 - 2 * departure);
-    const [left, top, zoom] = reduce.matches ? track[current].pose : poseAt(position);
+    const [left, top, zoom] = reduce.matches ? current.pose : poseAt(position);
     let pose = [left + pan * panWeight, top, zoom];
     if (motion?.cameraFrom) {
       pose = motion.cameraFrom.map((start, i) => start + (motion.cameraTo[i] - start) * progress);
@@ -212,12 +223,12 @@
     renderedPose = [x,y,scale];
     world.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + scale + ')';
 
-    if (current !== active) {
+    if (current.chapter !== active) {
       links.forEach((link, i) => {
-        if (i === current - 1) link.setAttribute('aria-current', 'location');
+        if (i === current.chapter - 1) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       });
-      active = current;
+      active = current.chapter;
     }
     lastTime = settling || panning || trip || handoff ? now : 0;
     if (lastTime) schedule();
@@ -328,6 +339,47 @@
   const contactSection = document.getElementById('contato');
   let languagePosition;
 
+  for (const group of regulatoryContent.querySelectorAll('[data-regulatory-tabs]')) {
+    const list = group.querySelector('[role="tablist"]');
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    panels.forEach((panel, index) => {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tabs[index].id);
+      panel.tabIndex = 0;
+    });
+
+    function select(index, focus = false) {
+      tabs.forEach((tab, position) => {
+        const selected = position === index;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[position].hidden = !selected;
+      });
+      if (focus) tabs[index].focus({preventScroll:true});
+    }
+
+    list.addEventListener('click', event => {
+      const index = tabs.indexOf(event.target.closest('[role="tab"]'));
+      if (index >= 0) select(index);
+    });
+    list.addEventListener('keydown', event => {
+      const index = tabs.indexOf(event.target);
+      const next = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[event.key];
+      if (index < 0 || next === undefined) return;
+      event.preventDefault();
+      select(next, true);
+    });
+
+    select(0);
+    list.hidden = false;
+  }
+
   function scrollLandmarks() {
     const maxScroll = document.documentElement.scrollHeight - innerHeight;
     const contactTop = contactSection.getBoundingClientRect().top + scrollY - mast.offsetHeight;
@@ -363,5 +415,5 @@
   addEventListener('resize', measure);
   reduce.addEventListener('change', measure);
   const resize = new ResizeObserver(measure);
-  [mast, lens, sky, ...spreads].forEach(el => resize.observe(el));
+  [mast, lens, sky, regulatoryContent, ...spreads].forEach(el => resize.observe(el));
 })();
